@@ -1,0 +1,1 @@
+<?php $pageTitle = 'Terms'; $pageHeading = 'Simple terms for shopping with NEWAVE.'; $pageCopy = 'Product details, prices, and availability can change as the catalog is updated. Orders should be reviewed before payment, and returns or exchanges depend on item condition and final store policy.'; include 'info_page.php'; ?>

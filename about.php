@@ -1,0 +1,1 @@
+<?php $pageTitle = 'About'; $pageHeading = 'Curated Indian menswear with a thrift-luxe eye.'; $pageCopy = 'NEWAVE brings shirts, pants, vintage edits, T-shirts, and formals into one clean storefront for modern Indian styling.'; include 'info_page.php'; ?>

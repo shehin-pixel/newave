@@ -1,0 +1,7 @@
+database_config.local.php
+payment_config.local.php
+.env
+
+data/*.json
+data/sess_*
+

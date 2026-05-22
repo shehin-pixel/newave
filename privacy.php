@@ -1,0 +1,1 @@
+<?php $pageTitle = 'Privacy Policy'; $pageHeading = 'Your privacy matters at NEWAVE.'; $pageCopy = 'We only use the details you enter for account sessions, cart handling, contact replies, and checkout preparation in this demo store. We do not sell personal information.'; include 'info_page.php'; ?>
