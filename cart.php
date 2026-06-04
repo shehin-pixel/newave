@@ -66,9 +66,11 @@ foreach ($cart as $item) {
         .nav-links { display:flex; align-items:center; gap:1.4rem; color:var(--muted); font-size:0.95rem; }
         .nav-links a:hover, .nav-links .active { color:var(--text); }
         .nav-actions { display:flex; align-items:center; gap:0.85rem; }
-        .icon-button { position:relative; width:40px; height:40px; border-radius:50%; border:1px solid var(--border); display:inline-flex; align-items:center; justify-content:center; color:var(--text); background:rgba(255,255,255,0.08); cursor:pointer; }
+        .icon-button { position:relative; width:40px; height:40px; border-radius:50%; border:1px solid var(--border); display:inline-flex; align-items:center; justify-content:center; color:var(--accent-soft); background:linear-gradient(145deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04)); box-shadow:inset 0 1px 0 rgba(255,255,255,0.12), 0 12px 26px rgba(0,0,0,0.2); cursor:pointer; transition:transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease; }
+        .icon-button:hover { transform:translateY(-1px); border-color:rgba(212,182,141,0.48); background:rgba(212,182,141,0.14); color:var(--text); }
+        .nav-icon { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
         .history-link { display:inline-flex; align-items:center; justify-content:center; border:1px solid var(--border); border-radius:999px; padding:0.65rem 1rem; color:var(--accent-soft); background:rgba(255,255,255,0.06); font-weight:800; }
-        .cart-badge { position:absolute; top:-6px; right:-6px; min-width:20px; height:20px; padding:0 6px; border-radius:999px; display:inline-flex; align-items:center; justify-content:center; background:var(--accent); color:#080a0f; font-size:0.72rem; font-weight:900; }
+        .cart-badge { position:absolute; top:-7px; right:-7px; min-width:20px; height:20px; padding:0 6px; border:2px solid #080a0f; border-radius:999px; display:inline-flex; align-items:center; justify-content:center; background:var(--accent); color:#080a0f; font-size:0.72rem; font-weight:900; box-shadow:0 6px 16px rgba(212,182,141,0.3); }
         .page-head { padding:4rem 0 2rem; display:grid; gap:1rem; }
         .eyebrow { text-transform:uppercase; letter-spacing:0.3em; color:var(--accent-soft); font-size:0.78rem; margin:0; }
         h1 { margin:0; font-size:clamp(2.8rem,5vw,4.6rem); line-height:0.95; letter-spacing:-0.03em; }
@@ -127,7 +129,7 @@ foreach ($cart as $item) {
                 <?php if ($authUser): ?><a href="history.php">History</a><?php endif; ?>
                 <a class="active" href="cart.php">Cart</a>
             </div>
-            <a class="icon-button" href="cart.php" aria-label="Cart">🛒<?php if ($cartCount > 0): ?><span class="cart-badge"><?php echo $cartCount; ?></span><?php endif; ?></a>
+            <a class="icon-button" href="cart.php" aria-label="Cart"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z"></path><path d="M9 8a3 3 0 0 1 6 0"></path></svg><?php if ($cartCount > 0): ?><span class="cart-badge"><?php echo $cartCount; ?></span><?php endif; ?></a>
         </div>
     </header>
 

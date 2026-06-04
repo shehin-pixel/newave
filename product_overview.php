@@ -76,8 +76,10 @@ $related = array_values(array_filter($relatedCatalog[$item['category']] ?? [], f
         .brand { font-size:1rem; letter-spacing:0.35em; font-weight:700; text-transform:uppercase; }
         .nav-links,.nav-actions { display:flex; align-items:center; gap:1.4rem; color:var(--muted); font-size:0.95rem; }
         .nav-links a:hover,.nav-links .active { color:var(--text); }
-        .icon-button { position:relative; width:40px; height:40px; border-radius:50%; border:1px solid var(--border); display:inline-flex; align-items:center; justify-content:center; background:rgba(255,255,255,0.06); }
-        .cart-badge { position:absolute; top:-6px; right:-6px; min-width:20px; height:20px; padding:0 6px; border-radius:999px; display:inline-flex; align-items:center; justify-content:center; background:var(--accent); color:#080a0f; font-size:0.72rem; font-weight:900; }
+        .icon-button { position:relative; width:40px; height:40px; border-radius:50%; border:1px solid var(--border); display:inline-flex; align-items:center; justify-content:center; color:var(--accent-soft); background:linear-gradient(145deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04)); box-shadow:inset 0 1px 0 rgba(255,255,255,0.12), 0 12px 26px rgba(0,0,0,0.2); transition:transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease; }
+        .icon-button:hover { transform:translateY(-1px); border-color:rgba(212,182,141,0.48); background:rgba(212,182,141,0.14); color:var(--text); }
+        .nav-icon { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+        .cart-badge { position:absolute; top:-7px; right:-7px; min-width:20px; height:20px; padding:0 6px; border:2px solid #080a0f; border-radius:999px; display:inline-flex; align-items:center; justify-content:center; background:var(--accent); color:#080a0f; font-size:0.72rem; font-weight:900; box-shadow:0 6px 16px rgba(212,182,141,0.3); }
         .overview { display:grid; grid-template-columns:0.9fr 1.1fr; gap:2rem; align-items:start; padding:4rem 0 2rem; }
         .image-panel { aspect-ratio:4/5; border:1px solid var(--border); border-radius:1.4rem; overflow:hidden; background:rgba(255,255,255,0.04); }
         .detail-panel { border:1px solid var(--border); border-radius:1.4rem; background:rgba(255,255,255,0.04); padding:1.25rem; display:grid; gap:1rem; }
@@ -113,7 +115,7 @@ $related = array_values(array_filter($relatedCatalog[$item['category']] ?? [], f
                 <a href="cart.php" class="active">Cart</a>
             </div>
             <div class="nav-actions">
-                <a class="icon-button" href="cart.php" aria-label="Cart">🛒<?php if ($cartCount > 0): ?><span class="cart-badge"><?php echo $cartCount; ?></span><?php endif; ?></a>
+                <a class="icon-button" href="cart.php" aria-label="Cart"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z"></path><path d="M9 8a3 3 0 0 1 6 0"></path></svg><?php if ($cartCount > 0): ?><span class="cart-badge"><?php echo $cartCount; ?></span><?php endif; ?></a>
                 <?php if ($authUser): ?>
                     <?php render_account_menu($authUser, 'product_overview.php?id=' . urlencode($id)); ?>
                 <?php else: ?>

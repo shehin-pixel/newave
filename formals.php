@@ -53,11 +53,13 @@ $formals = catalog_append_database_products($formals, 'formals');
         .nav-links { display:flex; align-items:center; gap:1.4rem; color:var(--muted); font-size:0.95rem; }
         .nav-links a:hover, .nav-links .active { color:var(--text); }
         .nav-actions { display:flex; align-items:center; gap:0.85rem; }
-        .icon-button { position:relative; width:40px; height:40px; border-radius:50%; border:1px solid var(--border); display:inline-flex; align-items:center; justify-content:center; color:var(--muted); background:rgba(255,255,255,0.04); cursor:pointer; }
-        .cart-badge { position:absolute; top:-6px; right:-6px; min-width:20px; height:20px; padding:0 6px; border-radius:999px; display:inline-flex; align-items:center; justify-content:center; background:var(--accent); color:#080a0f; font-size:0.72rem; font-weight:900; }
-        .search-form { width:40px; height:40px; border:1px solid var(--border); border-radius:999px; display:flex; align-items:center; background:rgba(255,255,255,0.04); overflow:hidden; transition:width 0.24s ease, background 0.24s ease; }
-        .search-form.is-open, .search-form:focus-within { width:240px; background:rgba(255,255,255,0.07); }
-        .search-form .icon-button { border:0; background:transparent; flex:0 0 40px; }
+        .icon-button { position:relative; width:40px; height:40px; border-radius:50%; border:1px solid var(--border); display:inline-flex; align-items:center; justify-content:center; color:var(--accent-soft); background:linear-gradient(145deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04)); box-shadow:inset 0 1px 0 rgba(255,255,255,0.12), 0 12px 26px rgba(0,0,0,0.2); cursor:pointer; transition:transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease; }
+        .icon-button:hover { transform:translateY(-1px); border-color:rgba(212,182,141,0.48); background:rgba(212,182,141,0.14); color:var(--text); }
+        .nav-icon { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+        .cart-badge { position:absolute; top:-7px; right:-7px; min-width:20px; height:20px; padding:0 6px; border:2px solid #080a0f; border-radius:999px; display:inline-flex; align-items:center; justify-content:center; background:var(--accent); color:#080a0f; font-size:0.72rem; font-weight:900; box-shadow:0 6px 16px rgba(212,182,141,0.3); }
+        .search-form { width:40px; height:40px; border:1px solid var(--border); border-radius:999px; display:flex; align-items:center; background:linear-gradient(145deg, rgba(255,255,255,0.1), rgba(255,255,255,0.04)); overflow:hidden; box-shadow:inset 0 1px 0 rgba(255,255,255,0.1), 0 12px 26px rgba(0,0,0,0.18); transition:width 0.24s ease, background 0.24s ease, border-color 0.24s ease; }
+        .search-form.is-open, .search-form:focus-within { width:240px; border-color:rgba(212,182,141,0.44); background:rgba(255,255,255,0.08); }
+        .search-form .icon-button { border:0; background:transparent; box-shadow:none; flex:0 0 40px; }
         .search-input { width:0; min-width:0; border:0; outline:0; opacity:0; color:var(--text); background:transparent; transition:width 0.24s ease, opacity 0.2s ease; }
         .search-form.is-open .search-input, .search-form:focus-within .search-input { width:170px; opacity:1; }
         .search-input::placeholder { color:var(--muted); }
@@ -108,10 +110,10 @@ $formals = catalog_append_database_products($formals, 'formals');
             </div>
             <div class="nav-actions">
                 <form class="search-form" action="search.php" method="get">
-                    <button class="icon-button" type="button" aria-label="Search" onclick="const form=this.closest('form'); const input=form.querySelector('input'); if(form.classList.contains('is-open') && input.value.trim()){ form.submit(); return; } form.classList.add('is-open'); input.focus();">🔍</button>
+                    <button class="icon-button" type="button" aria-label="Search" onclick="const form=this.closest('form'); const input=form.querySelector('input'); if(form.classList.contains('is-open') && input.value.trim()){ form.submit(); return; } form.classList.add('is-open'); input.focus();"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4 4"></path></svg></button>
                     <input class="search-input" type="search" name="q" placeholder="Search dress" />
                 </form>
-                <a class="icon-button" href="cart.php" aria-label="Cart">🛒<?php if ($cartCount > 0): ?><span class="cart-badge"><?php echo $cartCount; ?></span><?php endif; ?></a>
+                <a class="icon-button" href="cart.php" aria-label="Cart"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z"></path><path d="M9 8a3 3 0 0 1 6 0"></path></svg><?php if ($cartCount > 0): ?><span class="cart-badge"><?php echo $cartCount; ?></span><?php endif; ?></a>
                 <?php if ($authUser): ?>
                     <?php render_account_menu($authUser, basename($_SERVER['PHP_SELF'])); ?>
                 <?php else: ?>
